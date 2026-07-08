@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How We Tested It - Enrichment Provider Benchmark</title>
+<meta name="description" content="Methodology behind the Blitz vs GetLeads vs QuickEnrich benchmark, plus a full pro/con breakdown of each vendor." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Fragment+Mono:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --cream:#fbfdf6;
+  --ink:#0a1d08;
+  --bark:#31200b;
+  --loam:#4a3212;
+  --forest:#203b14;
+  --sage:#eff2e8;
+  --lichen:#e0e5d5;
+  --moss:#d7e8b5;
+  --euca:#c5ccb6;
+  --onyx:#000000;
+  --vendor-blitz:#a8672a;
+  --vendor-getleads:#7a5a9c;
+  --vendor-quickenrich:#3f7a43;
+  --font-sans:'Inter',ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --font-mono:'Fragment Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --maxw:1200px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-sans);background:var(--cream);color:var(--ink);
+  letter-spacing:-0.04em;line-height:1.67;-webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;overflow-x:hidden;
+}
+.wrap{overflow-x:hidden;width:100%}
+.container{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+a{color:inherit}
+
+.nav{padding:24px 0}
+.nav .container{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.nav-logo{font-family:var(--font-mono);font-size:14px;letter-spacing:0.02em;color:var(--ink);text-decoration:none}
+.nav-links{display:flex;gap:20px}
+.nav-links a{font-family:var(--font-mono);font-size:14px;letter-spacing:0.02em;color:var(--forest);text-decoration:none;border-bottom:1px solid var(--euca)}
+.nav-links a:hover{border-color:var(--forest)}
+
+.label{font-family:var(--font-mono);font-size:14px;letter-spacing:0.02em;line-height:1;text-transform:uppercase;color:var(--ink);display:inline-block}
+.label--muted{color:var(--forest);opacity:0.85}
+
+.hero{padding:48px 0 56px;text-align:center}
+.hero h1{font-size:47px;font-weight:400;line-height:1;letter-spacing:-1.88px;max-width:760px;margin:16px auto 20px}
+.hero p{font-size:18px;color:var(--bark);max-width:640px;margin:0 auto;letter-spacing:-0.72px}
+
+section{padding:56px 0}
+section.band{background:var(--sage)}
+.section-head{margin-bottom:28px}
+.section-head h2{font-size:28px;font-weight:400;letter-spacing:-1px;margin-bottom:8px}
+.section-head .step{font-family:var(--font-mono);font-size:12px;letter-spacing:0.04em;color:var(--forest);text-transform:uppercase;margin-bottom:8px;display:block}
+.section-head p{font-size:14px;color:var(--bark);opacity:0.85;max-width:680px}
+
+.card{background:var(--cream);border:1px solid var(--euca);border-radius:8px;padding:28px;margin-bottom:16px}
+.card:last-child{margin-bottom:0}
+.card h3{font-size:16px;font-weight:700;letter-spacing:-0.5px;margin-bottom:10px}
+.card p{font-size:14px;color:var(--bark);margin-bottom:8px}
+.card p:last-child{margin-bottom:0}
+.card ul{margin:0 0 0 18px}
+.card li{font-size:14px;color:var(--bark);margin-bottom:6px}
+.card li:last-child{margin-bottom:0}
+.card code{font-family:var(--font-mono);font-size:13px;background:var(--sage);padding:1px 6px;border-radius:4px;letter-spacing:0}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:820px){.grid-3{grid-template-columns:1fr}}
+
+.stat-tile{background:var(--cream);border:1px solid var(--euca);border-radius:8px;padding:20px}
+.stat-tile .val{font-size:28px;font-weight:700;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.stat-tile .lab{font-size:13px;color:var(--bark);opacity:0.8;margin-top:4px}
+
+.callout{border:1px solid var(--ink);border-radius:8px;padding:24px 28px;background:var(--moss);margin-top:16px}
+.callout .flag{font-family:var(--font-mono);font-size:12px;letter-spacing:0.04em;text-transform:uppercase;margin-bottom:8px;display:block}
+.callout ul{margin:0 0 0 18px}
+.callout li{font-size:14px;color:var(--ink);opacity:0.9;margin-bottom:8px}
+.callout li:last-child{margin-bottom:0}
+
+.table-wrap{overflow-x:auto;background:var(--cream);border:1px solid var(--euca);border-radius:8px}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th,td{text-align:left;padding:14px 18px;font-size:14px;border-bottom:1px solid var(--lichen);vertical-align:top}
+th{font-family:var(--font-mono);font-weight:400;letter-spacing:0.02em;color:var(--forest);text-transform:uppercase;font-size:12px}
+tr:last-child td{border-bottom:none}
+
+/* pro/con comparison table */
+.compare-table td.vendor-col{white-space:nowrap;font-weight:700}
+.compare-table .dot{width:10px;height:10px;border-radius:9999px;display:inline-block;margin-right:8px}
+.compare-table ul{margin:0 0 0 16px}
+.compare-table li{margin-bottom:6px}
+.compare-table li:last-child{margin-bottom:0}
+.pro{color:var(--forest)}
+.con{color:var(--bark)}
+.why{font-style:normal;background:var(--moss);border-radius:6px;padding:10px 12px;display:block;font-size:13px}
+
+footer{padding:48px 0;border-top:1px solid var(--lichen)}
+footer p{font-size:13px;color:var(--bark);opacity:0.75}
+footer a{text-decoration:underline}
+
+/* ---------- newsletter gate ---------- */
+#gate-card{background:var(--cream);border:1px solid var(--euca);border-radius:8px;padding:40px;max-width:440px;width:100%;text-align:center;box-shadow:0 8px 32px rgba(10,29,8,0.14)}
+#gate-card h2{font-size:24px;font-weight:400;letter-spacing:-0.8px;margin-bottom:10px}
+#gate-card p{font-size:14px;color:var(--bark);margin-bottom:20px}
+#gate-email{font-family:var(--font-sans);font-size:14px;letter-spacing:-0.04em;padding:14px 16px;border:1px solid var(--euca);border-radius:8px;background:var(--cream);color:var(--ink)}
+#gate-email:focus{outline:none;border-color:var(--ink)}
+#gate-submit{background:var(--loam);color:var(--cream);border:1px solid var(--loam);border-radius:20px;padding:14px 24px;font-family:var(--font-sans);font-size:14px;font-weight:700;letter-spacing:-0.04em;cursor:pointer}
+#gate-submit:hover{background:var(--forest);border-color:var(--forest)}
+#gate-submit:disabled{opacity:0.6;cursor:default}
+#gate-error{font-size:13px;color:#9a3b2a;display:none;margin-top:2px}
+#gate-note{font-size:12px;color:var(--bark);opacity:0.65;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="nav">
+  <div class="container">
+    <span class="nav-logo">/leadgrow</span>
+    <div class="nav-links">
+      <a href="enrichment-provider-benchmark.html">&larr; benchmark results</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <span class="label label--muted">Enrichment provider benchmark - methodology</span>
+    <h1>How we actually ran this test</h1>
+    <p>No simulated numbers. All three vendors ran against the same 8,999-company list, with real spend, then every result got checked against an independent source before it counted.</p>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <span class="step">Step 1</span>
+      <h2>Sample & setup</h2>
+      <p>Same list, same cap, same vendors - nothing scored on a subset only it saw.</p>
+    </div>
+    <div class="grid-3">
+      <div class="stat-tile"><div class="val">8,999</div><div class="lab">companies, stratified across SaaS revenue bands</div></div>
+      <div class="stat-tile"><div class="val">1,545</div><div class="lab">of those in a dedicated funded-company segment (newer, harder to index)</div></div>
+      <div class="stat-tile"><div class="val">4</div><div class="lab">max contacts per company - identical cap for every vendor</div></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <p>All three vendors ran against the identical company list with real spend - not simulated or extrapolated numbers. GetLeads was queried through its bulk <code>search/export</code> endpoint (14 output columns), not its separate single-contact enrichment endpoints - across all its endpoints GetLeads returns 40 distinct per-lead fields, so this benchmark exercised roughly a third of its true data depth (a limitation of the bulk path, revisited in the vendor breakdown below). Blitz's company data came from a separate call than its contact search.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="container">
+    <div class="section-head">
+      <span class="step">Step 2</span>
+      <h2>Verification passes</h2>
+      <p>Five separate QA passes ran on the raw vendor output before anything got scored.</p>
+    </div>
+    <div class="card">
+      <h3>Phantom-contact detection</h3>
+      <p>A QA pass caught 25 identical "phantom" contact identities reused by Blitz across 3-200+ unrelated domains. 292 companies with entirely fabricated results and 1,151 phantom contact rows were stripped before scoring anything in the benchmark. This detection is signature-based - it would miss a subtler version reused on only 1-2 domains.</p>
+    </div>
+    <div class="card">
+      <h3>Duplicate retry-line cleanup</h3>
+      <p>229 Blitz domains and 248 GetLeads domains had duplicate retry logging. Kept only the final logged attempt per domain, cross-checked against the coverage ledger for an exact match on all 477 affected domains.</p>
+    </div>
+    <div class="card">
+      <h3>Email verification</h3>
+      <p>Every returned email ran through MillionVerifier for deliverability and scored <code>valid</code> / <code>catch_all</code> / <code>invalid</code>. This is what the email valid rate metric is built from.</p>
+    </div>
+    <div class="card">
+      <h3>Firmographic cross-check</h3>
+      <p>Every company's firmographics got checked against LG-Free-Enrich, an independent LinkedIn-sourced dataset none of the three vendors had any part in producing. Compared employee count (range-tolerant - a vendor reporting "51-200" scores correct if ground truth falls anywhere in that range), industry, HQ city, and founding year.</p>
+    </div>
+    <div class="card">
+      <h3>Contact freshness & LinkedIn URL check</h3>
+      <p>A Clay agent visited each contact's live LinkedIn profile and compared it against the title and company the vendor originally reported - run in two batches, then combined. Checked: still at company, changed company, invalid URL, Open to Work status. This pass also caught that roughly 13% of QuickEnrich's LinkedIn URLs are a literal <code>"N/A"</code> placeholder, which drags its freshness number down.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="container">
+    <div class="section-head">
+      <span class="step">Step 3</span>
+      <h2>What each metric actually measures</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Metric</th><th>Definition</th></tr></thead>
+        <tbody>
+          <tr><td>Coverage rate</td><td>% of companies where the vendor returned at least one contact</td></tr>
+          <tr><td>Email find rate</td><td>% of contacts where the vendor returned any email address</td></tr>
+          <tr><td>Email valid rate</td><td>% of returned emails that MillionVerifier confirmed deliverable</td></tr>
+          <tr><td>Firmographic mismatch</td><td>% of companies where employee count, industry, HQ city, or founding year disagreed with LG-Free-Enrich</td></tr>
+          <tr><td>Contact freshness</td><td>% of contacts still at the reported company per live LinkedIn check</td></tr>
+          <tr><td>Junk rate</td><td>fabricated contacts + dead LinkedIn URLs, as a share of raw output</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <span class="flag">Limitations</span>
+      <ul>
+        <li>Single run against one sample - results may not generalize to a different ICP or list source.</li>
+        <li>Phantom-contact detection is signature-based; it catches the pattern observed in this run, not every possible variant.</li>
+        <li>Firmographic accuracy is measured against one independent source (LG-Free-Enrich), not a triangulated ground truth.</li>
+        <li>The input sample itself had at least one confirmed bad domain-to-company join, and a separate Blitz record (usatoday.com) returned company data belonging to two unrelated companies - a distinct bug the phantom filter didn't catch.</li>
+        <li>Vendor pricing is subject to change after this benchmark ran.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <span class="step">Step 4</span>
+      <h2>Pro / con / when to use each</h2>
+      <p>The benchmark numbers plus what they mean in practice - including the things a percentage doesn't capture, like API surface and pricing structure.</p>
+    </div>
+    <div class="table-wrap compare-table">
+      <table>
+        <thead>
+          <tr><th style="width:14%">Vendor</th><th style="width:31%">Pros</th><th style="width:31%">Cons</th><th style="width:24%">Why you'd use it</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="vendor-col"><span class="dot" style="background:var(--vendor-blitz)"></span>Blitz</td>
+            <td>
+              <ul>
+                <li class="pro">Easiest of the three to set up and get running - simple skills and a waterfall built in out of the box</li>
+                <li class="pro">Flat-rate, unlimited-leads plan - no marginal per-company or per-contact cost</li>
+                <li class="pro">Strongest funded-company lift: 83.8% coverage, +24.5 pts over baseline</li>
+                <li class="pro">Zero phantom hits in the funded segment specifically, and better accuracy across all four firmographic fields there</li>
+                <li class="pro">Decent domain fill rate (77.6%) - returns firmographics even without a contact match</li>
+              </ul>
+            </td>
+            <td>
+              <ul>
+                <li class="con">Raw output reused 25 identical phantom contact identities across 292 companies (1,151 rows) - filtering it is mandatory, not optional</li>
+                <li class="con">Slowest of the three (4,404ms p50 / 9,502ms p95), 2.6% API error rate</li>
+                <li class="con">Worst firmographic mismatch outside the funded segment (28.2%)</li>
+                <li class="con">Mid-pack email quality (~48% find, ~32% valid)</li>
+                <li class="con">At least one confirmed cross-contaminated record (usatoday.com) the phantom filter didn't catch</li>
+              </ul>
+            </td>
+            <td><span class="why">Fastest path from zero to running - the built-in waterfall and simple skills mean less setup work, and the flat rate makes it the cheapest way to buy volume at scale. Just budget for the phantom-filtering step.</span></td>
+          </tr>
+          <tr>
+            <td class="vendor-col"><span class="dot" style="background:var(--vendor-getleads)"></span>GetLeads</td>
+            <td>
+              <ul>
+                <li class="pro">Ships a genuinely great MCP out of the box - the easiest of the three to wire into an agent workflow</li>
+                <li class="pro">Highest raw coverage of the three (62.7%)</li>
+                <li class="pro">Across all its endpoints GetLeads returns 40 distinct per-lead fields - nearly 3x the 14-column bulk export benchmarked here - adding LinkedIn signal (headline, connection count, followers), employment freshness, and a full person + company geo hierarchy; the strongest API surface of the three if you're building your own pipeline</li>
+                <li class="pro">Credit-metered pricing scales with actual usage instead of a flat fee</li>
+              </ul>
+            </td>
+            <td>
+              <ul>
+                <li class="con">No funded-company lift at all - 62.3% coverage, a -0.4 pt delta vs its own baseline</li>
+                <li class="con">Returned no usable HQ-city field through the bulk export benchmarked here - its static index omits company HQ entirely (the live single-contact endpoints do return HQ city and country)</li>
+                <li class="con">Even across its full API surface it returns no funding, tech-stack, or web-traffic data, and revenue only as a range - all filterable but never returned, so it's a firmographic + LinkedIn-signal source, not an intent or technographic one</li>
+                <li class="con">Highest contact churn of the three (30.5% no longer at reported company)</li>
+                <li class="con">Email quality tied for worst (~48% find, ~32% valid)</li>
+                <li class="con">Published docs don't state a hard dollar-per-credit rate - real cost is opaque until you spend</li>
+              </ul>
+            </td>
+            <td><span class="why">Best pick when you're integrating enrichment into an agent or your own product - the MCP and single-contact API are the strongest of the three to build against, even though the bulk export benchmarked weakest here.</span></td>
+          </tr>
+          <tr>
+            <td class="vendor-col"><span class="dot" style="background:var(--vendor-quickenrich)"></span>QuickEnrich</td>
+            <td>
+              <ul>
+                <li class="pro">Best email quality by a wide margin: 81.4% find, 54.6% valid</li>
+                <li class="pro">Cleanest firmographic data of the three - 10.2% mismatch, about half of GetLeads' and well under half of Blitz's</li>
+                <li class="pro">Fastest by far - 1,392ms p50, roughly a third of the other two</li>
+                <li class="pro">Strong funded-company lift too (81.4%, +20.9 pts) and the best contact freshness (70.7%)</li>
+              </ul>
+            </td>
+            <td>
+              <ul>
+                <li class="con">Actual cost ran higher than its own published estimate - 4.4 credits/company spent vs an internal estimate of 2.86</li>
+                <li class="con">~13% of LinkedIn URLs are a literal "N/A" placeholder, which drags the freshness number</li>
+                <li class="con">Missing email-status and founded-year fields entirely</li>
+                <li class="con">Credit-metered - no flat-rate ceiling on spend</li>
+              </ul>
+            </td>
+            <td><span class="why">Default first choice whenever deliverability and clean firmographics matter more than raw volume - run it whenever you need an email you can actually send to.</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="container">
+    <p>Methodology and vendor breakdown for the <a href="enrichment-provider-benchmark.html">enrichment provider benchmark</a> - 8,999 companies, three vendors.</p>
+  </div>
+</footer>
+
+</body>
+</html>

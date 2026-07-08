@@ -1,0 +1,7 @@
+band,n_companies,blitz_found,blitz_pct,getleads_found,getleads_pct,quickenrich_found,quickenrich_pct,all_three,exactly_two,exactly_one,none
+micro,1118,548,49.0,506,45.3,395,35.3,233,284,182,419
+smb,2609,1559,59.8,1728,66.2,1383,53.0,917,807,305,580
+mid-market,2609,1341,51.4,1840,70.5,1789,68.6,882,965,394,368
+enterprise,1118,590,52.8,610,54.6,619,55.4,392,222,199,305
+funded,1545,1294,83.8,962,62.3,1257,81.4,797,449,224,75
+overall,8999,5332,59.3,5646,62.7,5443,60.5,3221,2727,1304,1747

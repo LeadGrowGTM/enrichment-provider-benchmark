@@ -1,0 +1,274 @@
+{
+  "n_companies": 8999,
+  "n_contacts": 38003,
+  "coverage": {
+    "overall": {
+      "n_companies": 8999,
+      "per_vendor_coverage_rate": {
+        "blitz": {
+          "found": 5332,
+          "rate_pct": 59.3
+        },
+        "getleads": {
+          "found": 5646,
+          "rate_pct": 62.7
+        },
+        "quickenrich": {
+          "found": 5443,
+          "rate_pct": 60.5
+        }
+      },
+      "venn": {
+        "all_3": {
+          "n": 3221,
+          "rate_pct": 35.8
+        },
+        "exactly_2": {
+          "n": 2727,
+          "rate_pct": 30.3
+        },
+        "exactly_1": {
+          "n": 1304,
+          "rate_pct": 14.5
+        },
+        "none": {
+          "n": 1747,
+          "rate_pct": 19.4
+        }
+      }
+    },
+    "funded_band": {
+      "n_companies": 1545,
+      "per_vendor_coverage_rate": {
+        "blitz": {
+          "found": 1294,
+          "rate_pct": 83.8
+        },
+        "getleads": {
+          "found": 962,
+          "rate_pct": 62.3
+        },
+        "quickenrich": {
+          "found": 1257,
+          "rate_pct": 81.4
+        }
+      },
+      "venn": {
+        "all_3": {
+          "n": 797,
+          "rate_pct": 51.6
+        },
+        "exactly_2": {
+          "n": 449,
+          "rate_pct": 29.1
+        },
+        "exactly_1": {
+          "n": 224,
+          "rate_pct": 14.5
+        },
+        "none": {
+          "n": 75,
+          "rate_pct": 4.9
+        }
+      }
+    }
+  },
+  "company_data_mismatch_vs_lg_free_enrich": {
+    "blitz": {
+      "employee_count": {
+        "n_comparable": 2965,
+        "mismatch_rate_pct": 47.7
+      },
+      "industry": {
+        "n_comparable": 3023,
+        "mismatch_rate_pct": 28.2
+      },
+      "hq_location": {
+        "n_comparable": 2637,
+        "mismatch_rate_pct": 23.9
+      },
+      "founded_year": {
+        "n_comparable": 2219,
+        "mismatch_rate_pct": 11.0
+      }
+    },
+    "getleads": {
+      "employee_count": {
+        "n_comparable": 2793,
+        "mismatch_rate_pct": 44.9
+      },
+      "industry": {
+        "n_comparable": 2776,
+        "mismatch_rate_pct": 23.6
+      },
+      "hq_location": {
+        "n_comparable": 0,
+        "mismatch_rate_pct": null
+      },
+      "founded_year": {
+        "n_comparable": 2238,
+        "mismatch_rate_pct": 11.6
+      }
+    },
+    "quickenrich": {
+      "employee_count": {
+        "n_comparable": 2754,
+        "mismatch_rate_pct": 38.5
+      },
+      "industry": {
+        "n_comparable": 2610,
+        "mismatch_rate_pct": 10.2
+      },
+      "hq_location": {
+        "n_comparable": 2319,
+        "mismatch_rate_pct": 38.9
+      },
+      "founded_year": {
+        "n_comparable": 0,
+        "mismatch_rate_pct": null
+      }
+    }
+  },
+  "cost": {
+    "phase1_vendor_finding": {
+      "blitz": {
+        "contacts": 17854,
+        "billing": "flat-rate (Unlimited Leads plan, no marginal $/company found in docs)"
+      },
+      "getleads": {
+        "contacts": 17767,
+        "credits": 17767,
+        "credit_rate": "~1 credit/row exported",
+        "usd": null
+      },
+      "quickenrich": {
+        "contacts": 15817,
+        "credits_spent": 30922,
+        "credit_rate": "4.4 credits/company (real observed rate)",
+        "usd": null
+      }
+    },
+    "phase4_5_recovery_waterfall": {
+      "total_usd": 107.22,
+      "by_provider_usd": {
+        "millionverifier": 11.45,
+        "trykitt": 50.59,
+        "icypeas": 15.11,
+        "leadmagic": 30.06
+      }
+    }
+  },
+  "email_quality": {
+    "n_contacts": 38003,
+    "sendable": {
+      "n": 17575,
+      "rate_pct": 46.2
+    },
+    "catch_all": {
+      "n": 7260,
+      "rate_pct": 19.1
+    },
+    "no_valid_email": {
+      "n": 13168,
+      "rate_pct": 34.6
+    }
+  },
+  "recovery_by_vendor": {
+    "blitz": {
+      "vendor_found_no_email_n": 8335,
+      "recovered_sendable_n": 1898,
+      "recovery_rate_pct": 22.8
+    },
+    "getleads": {
+      "vendor_found_no_email_n": 8809,
+      "recovered_sendable_n": 1349,
+      "recovery_rate_pct": 15.3
+    },
+    "quickenrich": {
+      "vendor_found_no_email_n": 2878,
+      "recovered_sendable_n": 559,
+      "recovery_rate_pct": 19.4
+    }
+  },
+  "waterfall_provider_hit_counts": {
+    "kitt": 16208,
+    "leadmagic": 14001,
+    "icy": 14251
+  },
+  "data_breadth": {
+    "domain_fill_rate": {
+      "blitz": {
+        "filled": 6984,
+        "n_domains": 8999,
+        "rate_pct": 77.6
+      },
+      "getleads": {
+        "filled": 5646,
+        "n_domains": 8999,
+        "rate_pct": 62.7
+      },
+      "quickenrich": {
+        "filled": 5443,
+        "n_domains": 8999,
+        "rate_pct": 60.5
+      }
+    },
+    "linkedin_fill_rate": {
+      "blitz": {
+        "n_found": 15960,
+        "n_with_linkedin": 15960,
+        "rate_pct": 100.0
+      },
+      "getleads": {
+        "n_found": 17231,
+        "n_with_linkedin": 17231,
+        "rate_pct": 100.0
+      },
+      "quickenrich": {
+        "n_found": 15483,
+        "n_with_linkedin": 13430,
+        "rate_pct": 86.7
+      }
+    },
+    "fields_captured": {
+      "blitz": {
+        "contact_fields_populated": 5,
+        "contact_fields_total": 7,
+        "contact_fields_never_populated": [
+          "email_status",
+          "phone"
+        ],
+        "company_fields_populated": 5,
+        "company_fields_total": 6,
+        "company_fields_never_populated": [
+          "revenue"
+        ]
+      },
+      "getleads": {
+        "contact_fields_populated": 7,
+        "contact_fields_total": 7,
+        "contact_fields_never_populated": [],
+        "company_fields_populated": 5,
+        "company_fields_total": 6,
+        "company_fields_never_populated": [
+          "hq_location"
+        ]
+      },
+      "quickenrich": {
+        "contact_fields_populated": 6,
+        "contact_fields_total": 7,
+        "contact_fields_never_populated": [
+          "email_status"
+        ],
+        "company_fields_populated": 4,
+        "company_fields_total": 6,
+        "company_fields_never_populated": [
+          "description",
+          "founded_year"
+        ]
+      },
+      "_schema_note": "These counts are the benchmark's shared cross-vendor normalized schema (a 7-field contact / 6-field company lowest-common-denominator used to compare all three vendors apples-to-apples). They are NOT each vendor's full API depth. GetLeads' own API returns 40 distinct per-lead fields across all its endpoints (see getleads_field_catalog.json); this benchmark's bulk-export path exercised only a subset."
+    }
+  },
+  "_about": "Aggregate scorecard for the enrichment provider benchmark. Blitz coverage is phantom-corrected (matches the published report). Run 2026-07-02, 8,999 companies, real spend."
+}
